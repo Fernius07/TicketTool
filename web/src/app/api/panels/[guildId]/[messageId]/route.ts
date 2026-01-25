@@ -39,7 +39,8 @@ export async function PATCH(
                 title: body.title,
                 description: body.description,
                 buttonText: body.buttonText,
-                emoji: body.emoji
+                emoji: body.emoji,
+                form: body.form
             },
             { new: true }
         );
