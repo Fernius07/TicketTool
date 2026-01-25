@@ -48,27 +48,35 @@ export async function PATCH(
 
         // 2. Sync with Discord
         if (botToken) {
-            await discordClient.login(botToken);
-            const channel = await discordClient.channels.fetch(updatedPanel.channelId);
-            if (channel?.isTextBased()) {
-                const message = await channel.messages.fetch(messageId);
+            console.log("Attempting Discord Sync for panel:", messageId);
+            try {
+                if (!discordClient.readyAt) {
+                    await discordClient.login(botToken);
+                }
+                const channel = await discordClient.channels.fetch(updatedPanel.channelId);
+                if (channel?.isTextBased()) {
+                    const message = await channel.messages.fetch(messageId);
 
-                const embed = new EmbedBuilder()
-                    .setTitle(updatedPanel.title)
-                    .setDescription(updatedPanel.description)
-                    .setColor('Blue');
+                    const embed = new EmbedBuilder()
+                        .setTitle(updatedPanel.title)
+                        .setDescription(updatedPanel.description)
+                        .setColor('Blue');
 
-                const button = new ButtonBuilder()
-                    .setCustomId('create-ticket')
-                    .setLabel(updatedPanel.buttonText)
-                    .setStyle(ButtonStyle.Primary)
-                    .setEmoji(updatedPanel.emoji);
+                    const button = new ButtonBuilder()
+                        .setCustomId('create-ticket')
+                        .setLabel(updatedPanel.buttonText)
+                        .setStyle(ButtonStyle.Primary)
+                        .setEmoji(updatedPanel.emoji);
 
-                const row = new ActionRowBuilder<ButtonBuilder>().addComponents(button);
+                    const row = new ActionRowBuilder<ButtonBuilder>().addComponents(button);
 
-                await message.edit({ embeds: [embed], components: [row] });
+                    await message.edit({ embeds: [embed], components: [row] });
+                    console.log("Discord Sync successful");
+                }
+            } catch (discordError) {
+                console.error("Discord Sync Error:", discordError);
+                // We still return 200 because the DB was updated, but the sync failed
             }
-            discordClient.destroy();
         }
 
         return NextResponse.json(updatedPanel);

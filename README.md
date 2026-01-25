@@ -33,11 +33,15 @@ A comprehensive Discord Support Ticket Bot with a Web Dashboard.
     MONGO_URI=...
     DISCORD_CLIENT_ID=...
     DISCORD_CLIENT_SECRET=...
+    DISCORD_TOKEN=... (Same as bot, needed for editing panels)
     NEXTAUTH_SECRET=... (Generate with `openssl rand -base64 32`)
     NEXTAUTH_URL=http://localhost:3000
     ```
 3.  Install dependencies: `npm install`
 4.  Run development server: `npm run dev`
+
+> [!IMPORTANT]
+> When deploying to **Vercel**, you MUST add `DISCORD_TOKEN` as an Environment Variable. Without it, editing panels from the web will fail to sync with Discord.
 
 ## Usage
 - **Discord**: Use `/panel create` to send a ticket panel to a channel.
