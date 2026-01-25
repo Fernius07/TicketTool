@@ -54,6 +54,10 @@ export default async function GuildDashboard({ params }: { params: Promise<{ gui
                     <h2 className="text-2xl font-bold mb-2">Transcripts</h2>
                     <p>View history of closed tickets.</p>
                 </Link>
+                <Link href={`/dashboard/${guildId}/tickets`} className="block p-6 bg-green-700 rounded-xl hover:bg-green-600 transition">
+                    <h2 className="text-2xl font-bold mb-2">Active Tickets</h2>
+                    <p>Manage currently open tickets.</p>
+                </Link>
             </div>
         </main>
     );

@@ -42,6 +42,8 @@ for (const folder of functionFolders) {
 client.handleEvents();
 client.handleCommands();
 client.handleComponents();
+require('./functions/handlers/handleAutoClose')(client);
+client.handleAutoClose();
 
 (async () => {
     await connectDB();
