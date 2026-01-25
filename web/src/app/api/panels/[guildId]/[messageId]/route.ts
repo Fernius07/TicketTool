@@ -10,11 +10,11 @@ const botToken = process.env.DISCORD_TOKEN;
 
 export async function GET(
     req: NextRequest,
-    { params }: { params: { guildId: string, messageId: string } }
+    { params }: { params: Promise<{ guildId: string, messageId: string }> }
 ) {
     try {
         await dbConnect();
-        const { messageId } = params;
+        const { messageId } = await params;
         const panel = await Panel.findOne({ messageId }).lean();
         if (!panel) return NextResponse.json({ error: "Panel not found" }, { status: 404 });
         return NextResponse.json(panel);
@@ -25,11 +25,11 @@ export async function GET(
 
 export async function PATCH(
     req: NextRequest,
-    { params }: { params: { guildId: string, messageId: string } }
+    { params }: { params: Promise<{ guildId: string, messageId: string }> }
 ) {
     try {
         await dbConnect();
-        const { guildId, messageId } = params;
+        const { guildId, messageId } = await params;
         const body = await req.json();
 
         // 1. Update DB
