@@ -31,9 +31,12 @@ export default async function PanelList({ params }: { params: Promise<{ guildId:
                             <p>Channel ID: {panel.channelId}</p>
                             <p>Button: {panel.buttonText}</p>
                         </div>
-                        <button className="w-full py-2 bg-gray-700 rounded-lg text-gray-400 cursor-not-allowed" disabled>
-                            Edit (Coming Soon)
-                        </button>
+                        <Link
+                            href={`/dashboard/${guildId}/panels/${panel.messageId}`}
+                            className="block w-full py-2 bg-indigo-600 hover:bg-indigo-500 rounded-lg text-white text-center font-semibold transition"
+                        >
+                            Edit Panel
+                        </Link>
                     </div>
                 ))}
 
