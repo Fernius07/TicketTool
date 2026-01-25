@@ -1,0 +1,37 @@
+require('dotenv').config();
+const { Client, GatewayIntentBits, Collection } = require('discord.js');
+const connectDB = require('./database/connect');
+const fs = require('fs');
+const path = require('path');
+
+const client = new Client({
+    intents: [
+        GatewayIntentBits.Guilds,
+        GatewayIntentBits.GuildMessages,
+        GatewayIntentBits.MessageContent,
+        GatewayIntentBits.GuildMembers,
+        GatewayIntentBits.GuildMessageReactions
+    ]
+});
+
+client.commands = new Collection();
+client.buttons = new Collection();
+client.selectMenus = new Collection();
+client.commandArray = [];
+
+const functionFolders = fs.readdirSync(path.join(__dirname, 'functions'));
+for (const folder of functionFolders) {
+    const functionFiles = fs.readdirSync(path.join(__dirname, 'functions', folder)).filter(file => file.endsWith('.js'));
+    for (const file of functionFiles) {
+        require(`./functions/${folder}/${file}`)(client);
+    }
+}
+
+client.handleEvents();
+client.handleCommands();
+client.handleComponents();
+
+(async () => {
+    await connectDB();
+    await client.login(process.env.DISCORD_TOKEN);
+})();
