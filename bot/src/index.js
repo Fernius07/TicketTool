@@ -3,6 +3,18 @@ const { Client, GatewayIntentBits, Collection } = require('discord.js');
 const connectDB = require('./database/connect');
 const fs = require('fs');
 const path = require('path');
+const express = require('express');
+
+const app = express();
+const port = process.env.PORT || 3001;
+
+app.get('/', (req, res) => {
+    res.send('Bot is running!');
+});
+
+app.listen(port, () => {
+    console.log(`Health check server listening on port ${port}`);
+});
 
 const client = new Client({
     intents: [
